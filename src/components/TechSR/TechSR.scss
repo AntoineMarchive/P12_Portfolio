@@ -90,11 +90,8 @@
   }
 
   &__title {
-    @include section-title;
-    @include fade-in-up;
-
-    // Surcharge : on n'utilise pas le margin-bottom du mixin car on a un sous-titre
-    margin-bottom: 0;
+    @include animated-section-title;
+    margin-bottom: 0; // Surcharge : on a un sous-titre en dessous
 
     &::after {
       bottom: -12px;
@@ -150,8 +147,7 @@
   border: 1px solid $color-border;
   border-radius: $radius-lg;
   padding: $spacing-md;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  @include glass(8px);
 
   &:hover {
     box-shadow: $shadow-md;
@@ -159,7 +155,7 @@
     transform: translateY(-4px);
   }
 
-  // Icône colorée
+  // Icône colorée — couleurs pilotées par CSS custom properties depuis le JSX
   &__icon {
     width: 48px;
     height: 48px;
@@ -167,6 +163,8 @@
     @include flex-center;
     margin-bottom: $spacing-sm;
     flex-shrink: 0;
+    color: var(--icon-color);
+    background-color: var(--icon-bg);
 
     svg {
       width: 24px;

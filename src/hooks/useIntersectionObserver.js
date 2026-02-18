@@ -1,4 +1,4 @@
-iimport { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Hook qui observe un élément et retourne true quand il entre dans le viewport.

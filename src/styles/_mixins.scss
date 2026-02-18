@@ -112,3 +112,19 @@
     background-color: $color-accent-light;
   }
 }
+
+// ============================================
+// GLASSMORPHISM
+// ============================================
+@mixin glass($blur: 8px) {
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// ============================================
+// TITRE DE SECTION ANIMÉ (combo)
+// ============================================
+@mixin animated-section-title {
+  @include section-title;
+  @include fade-in-up;
+}

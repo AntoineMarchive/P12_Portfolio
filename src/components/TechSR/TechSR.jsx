@@ -146,7 +146,7 @@ function CategoryCard({ category }) {
     <div className="techsr-card">
       <div
         className="techsr-card__icon"
-        style={{ color: category.color, backgroundColor: category.bg }}
+        style={{ '--icon-color': category.color, '--icon-bg': category.bg }}
       >
         {category.icon}
       </div>

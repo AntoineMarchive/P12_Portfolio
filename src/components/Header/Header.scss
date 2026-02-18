@@ -19,8 +19,7 @@ $header-link-hover: #ffffff;
   padding: 1.4rem 0;
 
   background-color: $header-bg;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  @include glass(12px);
 
   // Liseré bleu lumineux en bas
   border-bottom: 1px solid rgba(37, 99, 235, 0.2);
