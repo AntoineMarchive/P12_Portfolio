@@ -1,0 +1,57 @@
+// ============================================
+// COLORS
+// ============================================
+$color-bg: #F8FAFC;
+$color-surface: #FFFFFF;
+$color-accent: #2563EB;
+$color-accent-hover: #1D4ED8;
+$color-accent-light: rgba(37, 99, 235, 0.08);
+$color-text: #1E293B;
+$color-text-light: #64748B;
+$color-border: #E2E8F0;
+$color-hero-bg: #EFF6FF;
+
+// ============================================
+// TYPOGRAPHY
+// ============================================
+$font-primary: 'Inter', sans-serif;
+$font-size-base: 1rem;
+$font-size-sm: 0.875rem;
+$font-size-xs: 0.75rem;
+
+// ============================================
+// SPACING
+// ============================================
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2.5rem;
+$spacing-xl: 4rem;
+$spacing-2xl: 6rem;
+
+// ============================================
+// BORDERS & SHADOWS
+// ============================================
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-pill: 50px;
+
+$shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+// ============================================
+// TRANSITIONS
+// ============================================
+$transition-fast: 0.2s ease;
+$transition: 0.3s ease;
+$transition-slow: 0.6s ease;
+
+// ============================================
+// BREAKPOINTS
+// ============================================
+$bp-xl: 1200px;
+$bp-lg: 1024px;
+$bp-md: 768px;
+$bp-sm: 480px;

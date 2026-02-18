@@ -1,0 +1,224 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Couleurs propres au header sombre
+$header-bg: #0F172A;
+$header-bg-scrolled: rgba(15, 23, 42, 0.97);
+$header-link: rgba(255, 255, 255, 0.65);
+$header-link-hover: #ffffff;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+
+  // Plus de hauteur pour plus d'ampleur
+  padding: 1.4rem 0;
+
+  background-color: $header-bg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  // Liseré bleu lumineux en bas
+  border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+
+  // Lueur légère vers le bas
+  box-shadow: 0 1px 0 rgba(37, 99, 235, 0.15), 0 4px 24px rgba(0, 0, 0, 0.3);
+
+  transition: padding $transition, background-color $transition, box-shadow $transition;
+
+  // Léger dégradé interne pour donner de la profondeur
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  // Accent bleu fin tout en bas
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(37, 99, 235, 0.6) 30%,
+      rgba(99, 102, 241, 0.8) 60%,
+      transparent 100%
+    );
+  }
+
+  &--scrolled {
+    padding: 1rem 0;
+    background-color: $header-bg-scrolled;
+    box-shadow: 0 1px 0 rgba(37, 99, 235, 0.2), 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  &__inner {
+    @include flex-between;
+    gap: $spacing-md;
+  }
+
+  // Logo
+  &__logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &-dot {
+      color: $color-accent;
+    }
+  }
+
+  // Navigation
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    a {
+      font-size: $font-size-sm;
+      font-weight: 500;
+      color: $header-link;
+      transition: color $transition-fast;
+      position: relative;
+
+      // Underline animé au hover
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background-color: $color-accent;
+        transition: width $transition-fast;
+        border-radius: 1px;
+      }
+
+      &:hover {
+        color: $header-link-hover;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+
+    &-cta {
+      @include btn-primary;
+      font-size: $font-size-sm !important;
+      padding: 0.5rem 1.1rem !important;
+      color: #fff !important;
+
+      // Pas de soulignement sur le CTA
+      &::after {
+        display: none !important;
+      }
+    }
+  }
+
+  // Burger menu (mobile)
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 6px;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: $header-link;
+      border-radius: 2px;
+      transition: all $transition-fast;
+    }
+
+    &--open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+      background-color: #fff;
+    }
+    &--open span:nth-child(2) {
+      opacity: 0;
+    }
+    &--open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: #fff;
+    }
+  }
+
+  // ── Responsive mobile ──────────────────────────────────────────────────
+  @include respond-to($bp-md) {
+    &__burger {
+      display: flex;
+    }
+
+    &__nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+
+      // Menu mobile aussi sombre
+      background-color: color.adjust(#0F172A, $lightness: -2%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      padding: $spacing-xs 0 $spacing-sm;
+
+      a {
+        width: 100%;
+        padding: 0.8rem $spacing-md;
+        font-size: $font-size-base;
+        color: $header-link;
+
+        &::after {
+          display: none;
+        }
+
+        &:hover {
+          color: #fff;
+          background-color: rgba(255, 255, 255, 0.04);
+        }
+      }
+
+      &-cta {
+        margin: $spacing-sm $spacing-md 0;
+        width: calc(100% - #{$spacing-md * 2}) !important;
+        justify-content: center;
+        border-radius: $radius-sm !important;
+      }
+
+      &--open {
+        display: flex;
+      }
+    }
+  }
+}

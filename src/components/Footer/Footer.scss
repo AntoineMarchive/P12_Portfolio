@@ -1,0 +1,50 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background-color: $color-text;
+  color: rgba(255, 255, 255, 0.7);
+  padding: $spacing-lg 0;
+
+  &__inner {
+    @include flex-between;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+
+    @include respond-to($bp-md) {
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+    }
+  }
+
+  &__copy {
+    font-size: $font-size-sm;
+  }
+
+  &__links {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+  }
+
+  &__link {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color $transition-fast;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &--primary {
+      color: color.scale($color-accent, $lightness: 54%);
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+}

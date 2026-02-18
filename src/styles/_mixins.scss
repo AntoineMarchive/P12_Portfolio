@@ -1,0 +1,114 @@
+@use 'variables' as *;
+
+// ============================================
+// LAYOUT
+// ============================================
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@mixin respond-to($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@mixin fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity $transition-slow, transform $transition-slow;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@mixin fade-in {
+  opacity: 0;
+  transition: opacity $transition-slow;
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+// ============================================
+// SECTION TITLE
+// ============================================
+@mixin section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $color-text;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+  position: relative;
+  padding-bottom: $spacing-sm;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: $color-accent;
+    border-radius: $radius-pill;
+  }
+}
+
+// ============================================
+// BUTTON
+// ============================================
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 0.6rem 1.2rem;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all $transition-fast;
+  cursor: pointer;
+  border: none;
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background-color: $color-accent;
+  color: #ffffff;
+
+  &:hover {
+    background-color: $color-accent-hover;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+}
+
+@mixin btn-outline {
+  @include btn-base;
+  background-color: transparent;
+  color: $color-accent;
+  border: 1.5px solid $color-border;
+
+  &:hover {
+    border-color: $color-accent;
+    background-color: $color-accent-light;
+  }
+}

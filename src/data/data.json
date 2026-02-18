@@ -1,0 +1,70 @@
+{
+  "skills": [
+    { "logo": "/assets/icons/html5.webp", "label": "HTML5" },
+    { "logo": "/assets/icons/css.webp", "label": "CSS3" },
+    { "logo": "/assets/icons/responsive.webp", "label": "Responsive Design" },
+    { "logo": "/assets/icons/sass.webp", "label": "SASS" },
+    { "logo": "/assets/icons/javascript.webp", "label": "JavaScript" },
+    { "logo": "/assets/icons/react.webp", "label": "React" },
+    { "logo": "/assets/icons/redux.webp", "label": "Redux" },
+    { "logo": "/assets/icons/devtools.webp", "label": "DevTools" },
+    { "logo": "/assets/icons/github.webp", "label": "GitHub" },
+    { "logo": "/assets/icons/salesforce.webp", "label": "Salesforce" },
+    { "logo": "/assets/icons/Apex.webp", "label": "Apex" }
+  ],
+  "projects": [
+    {
+      "title": "Oh My Food",
+      "github": "https://github.com/AntoineMarchive/Projet_4_Ohmyfood.git",
+      "demo": "https://antoinemarchive.github.io/Projet_4_Ohmyfood/",
+      "description": "Site mobile-first permettant aux clients de précommander des menus de restaurants gastronomiques pour réduire les temps d'attente. Développé avec SASS, responsive design et animations CSS.",
+      "images": "/assets/images/Ohmyfood.webp",
+      "skills": [
+        { "label": "HTML5" },
+        { "label": "CSS3" },
+        { "label": "Responsive" },
+        { "label": "SASS" }
+      ]
+    },
+    {
+      "title": "Sophie Buel",
+      "github": "https://github.com/AntoineMarchive/Portfolio-architecte-sophie-bluel.git",
+      "demo": "https://github.com/AntoineMarchive/Portfolio-architecte-sophie-bluel.git",
+      "description": "Portfolio d'une architecte d'intérieur développé à partir de maquettes Figma : pages de présentation, page de connexion administrateur et modale d'upload de médias.",
+      "images": "/assets/images/Sophiebuel.webp",
+      "skills": [
+        { "label": "HTML5" },
+        { "label": "CSS3" },
+        { "label": "GitHub" },
+        { "label": "JavaScript" }
+      ]
+    },
+    {
+      "title": "Kasa",
+      "github": "https://github.com/AntoineMarchive/Kasa_Projet7.git",
+      "demo": "https://github.com/AntoineMarchive/Kasa_Projet7.git",
+      "description": "Refonte complète d'un site de location d'appartements avec React. Composants, routing, respect des maquettes Figma et animations CSS. Stylisé avec SASS.",
+      "images": "/assets/images/Kasa.webp",
+      "skills": [
+        { "label": "React" },
+        { "label": "JavaScript" },
+        { "label": "SASS" },
+        { "label": "GitHub" }
+      ]
+    },
+    {
+      "title": "ArgentBank",
+      "github": "https://github.com/AntoineMarchive/P10_ArgentBank-Frontend.git",
+      "demo": "https://github.com/AntoineMarchive/P10_ArgentBank-Frontend.git",
+      "description": "Application bancaire front-end avec React et Redux. Tableau de bord responsive, appels API REST, documentation Swagger et authentification utilisateur.",
+      "images": "/assets/images/Argentbank.webp",
+      "skills": [
+        { "label": "React" },
+        { "label": "Redux" },
+        { "label": "JavaScript" },
+        { "label": "SASS" },
+        { "label": "GitHub" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.profile {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-bg;
+
+  // Trait vertical décoratif à gauche
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      $color-accent 30%,
+      rgba(99, 102, 241, 0.6) 70%,
+      transparent 100%
+    );
+  }
+
+  &__title {
+    @include section-title;
+  }
+
+  &__content {
+    @include fade-in-up;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: $spacing-2xl;
+    align-items: start;
+
+    @include respond-to($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    p {
+      font-size: 1rem;
+      color: $color-text-light;
+      line-height: 1.8;
+
+      strong {
+        color: $color-text;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    min-width: 200px;
+
+    @include respond-to($bp-lg) {
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  &__highlight {
+    text-align: center;
+    background: linear-gradient(135deg, $color-surface 0%, rgba(37, 99, 235, 0.04) 100%);
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: box-shadow $transition, transform $transition;
+
+    &:hover {
+      box-shadow: $shadow-md;
+      transform: translateY(-3px);
+    }
+
+    &-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $color-accent;
+      line-height: 1;
+    }
+
+    &-label {
+      font-size: $font-size-xs;
+      color: $color-text-light;
+      line-height: 1.3;
+    }
+  }
+}

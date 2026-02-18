@@ -1,0 +1,213 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.techsr {
+  position: relative;
+  overflow: hidden;
+
+  // Fond légèrement bleuté pour alterner avec les sections voisines
+  background: linear-gradient(160deg, #EFF6FF 0%, #F0F9FF 50%, #F8FAFC 100%);
+
+  // Illustration réseau positionnée en fond à droite
+  &__illustration {
+    position: absolute;
+    top: 50%;
+    right: -40px;
+    transform: translateY(-50%);
+    width: 380px;
+    height: auto;
+    color: $color-accent;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+
+    @include respond-to($bp-lg) {
+      width: 260px;
+      right: -20px;
+      opacity: 0.12;
+    }
+
+    @include respond-to($bp-md) {
+      display: none;
+    }
+  }
+
+  // Blobs lumineux
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+
+    &--1 {
+      width: 450px;
+      height: 450px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(
+        circle at center,
+        rgba(37, 99, 235, 0.12) 0%,
+        transparent 70%
+      );
+    }
+
+    &--2 {
+      width: 350px;
+      height: 350px;
+      bottom: -80px;
+      right: 10%;
+      background: radial-gradient(
+        circle at center,
+        rgba(8, 145, 178, 0.1) 0%,
+        transparent 70%
+      );
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  // En-tête de section
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__tag {
+    display: inline-block;
+    background-color: $color-accent-light;
+    color: $color-accent;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.3rem 0.9rem;
+    border-radius: $radius-pill;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__title {
+    @include section-title;
+    @include fade-in-up;
+
+    // Surcharge : on n'utilise pas le margin-bottom du mixin car on a un sous-titre
+    margin-bottom: 0;
+
+    &::after {
+      bottom: -12px;
+    }
+  }
+
+  &__subtitle {
+    margin-top: $spacing-md;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    max-width: 500px;
+    margin-inline: auto;
+    line-height: 1.6;
+  }
+
+  // Grille des catégories — 4 colonnes sur grand écran
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+
+    @include respond-to($bp-xl) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to($bp-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ── Carte de catégorie ─────────────────────────────────────────────────────
+.techsr-card {
+  // Animation au scroll — activée par le parent .visible
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity $transition-slow,
+    transform $transition-slow,
+    box-shadow $transition,
+    border-color $transition;
+
+  .techsr__grid.visible & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: rgba(37, 99, 235, 0.25);
+    transform: translateY(-4px);
+  }
+
+  // Icône colorée
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    @include flex-center;
+    margin-bottom: $spacing-sm;
+    flex-shrink: 0;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  // Titre de catégorie
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text;
+    margin-bottom: $spacing-xs;
+    line-height: 1.35;
+  }
+
+  // Liste des compétences
+  &__skills {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__skill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $font-size-xs;
+    color: $color-text-light;
+    line-height: 1.4;
+
+    // Puce colorée
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+  }
+}
